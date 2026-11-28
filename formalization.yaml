@@ -6,9 +6,11 @@ project:
   description: >-
     For every k ≥ 3, the possible numbers of distinct sums of three distinct
     elements of a k-element set of integers are exactly the integers from
-    3k − 8 to binomial(k, 3). This answers the existence question in
-    Nathanson's Problem 5 (Problems in additive number theory, VI) for h = 3.
-    The proof adapts Rajagopal's path argument for ordinary triple sumsets: it
+    3k − 8 to binomial(k, 3). Lean proves this full spectrum over the integers.
+    The README explains, without formalization, how integer witnesses transfer
+    to nontrivial ordered abelian groups and to groups of unbounded exponent,
+    which answers the existence question in Nathanson's Problem 5 (Problems in
+    additive number theory, VI) for h = 3. The proof adapts Rajagopal's path argument for ordinary triple sumsets: it
     tracks the sizes of the pair and triple sumsets and extends sets by one
     element with exactly one or no new triple-sum collision.
   authors:
@@ -29,7 +31,7 @@ sources:
     authors:
       - "Melvyn B. Nathanson"
     id: "arXiv:2411.02365v5"
-    type: article
+    type: paper
     location: "Acta Mathematica Hungarica 176 (2025), 498–521, https://doi.org/10.1007/s10474-025-01559-7"
     relationship: background
     note: "Poses the problem (Problems 1 and 5) and proves the bounds h(k − h) + 1 ≤ |S_h(A)| ≤ binomial(k, h) and the restricted pair case (Theorem 6)."
@@ -38,13 +40,25 @@ sources:
     authors:
       - "Isaac Rajagopal"
     id: "arXiv:2510.23022v3"
-    type: article
+    type: paper
     location: "Discrete Analysis 2026:2, https://doi.org/10.19086/da.165102"
     relationship: background
     note: "Section 3 proves the ordinary triple case with the path argument adapted here, and Section 5.3 asks for the restricted analogue."
     author_endorsement: not-contacted
+  - title: "Ordinary and restricted sumset sizes beyond a polynomial threshold"
+    authors:
+      - "Knowledge Sense"
+    id: "https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf"
+    type: paper
+    location: "Preprint dated 12 October 2026, GitHub repository KnowledgeSense/math at commit b95a52a54597e8b01c1a28486f2a9b29a3a54c58"
+    relationship: background
+    note: "Theorem 1.1 claims the restricted h-fold interval for k ≥ (2h)^80, which for h = 3 is k ≥ 6^80. The preprint is AI-assisted and not peer reviewed. Its Lean development is listed under related_formalizations."
+    author_endorsement: not-contacted
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/lean/SumsetRanges/RestrictedMain.lean#L42"
+    relationship: independent
+    note: "The Knowledge Sense preprint's Lean development contains SumsetRanges.restricted_range_eq, which states that the restricted h-fold spectrum is [h(k − h) + 1, binomial(k, h)] for h ≥ 2 and k ≥ (2h)^80. For h = 3 it overlaps the present theorem for k ≥ 6^80, while the present theorem covers every k ≥ 3. The present work was developed independently of it. Its source was inspected but not rebuilt."
 
 status:
   scope: >-
@@ -56,7 +70,7 @@ status:
     higher-fold spectra, which a separate Python checker certifies.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:
