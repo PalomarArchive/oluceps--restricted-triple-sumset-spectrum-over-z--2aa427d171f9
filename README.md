@@ -39,12 +39,33 @@ $$
 
 Each coordinate again increases by zero or one. The endpoints are $(2n-1,3n-5)$ and $H(2n-3,3n-8)$. Joining this segment to the lifted path completes the induction for $(n+1)$-element sets. The second coordinate visits every integer between the required bounds.
 
+## Scope and limitations
+
+**Complementary sums.** For a $k$-element set $A$, replacing a subset by its complement gives $S_{k-h}(A)=\sum_{a\in A}a-S_h(A)$. Thus the triple theorem also gives the spectrum for $h=k-3$, including the empty sum when $k=3$. The conjectured interval $[h(k-h)+1,\binom{k}{h}]$ remains open in general. The October 2026 Knowledge Sense preprint claims the interval for $k\ge(2h)^{80}$. [Preprint, Theorem 1.1](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
+
+**Finite higher-fold cases.** A search with seed `7` supplied one witness for each target cardinality in the following four intervals. The checker independently recomputes the sums for all 573 witnesses by dynamic programming. Together with the standard bounds $h(k-h)+1\le |S_h(A)|\le\binom{k}{h}$, these certificates determine the four finite spectra. [Witness table](scripts/small_restricted_sumset_witnesses.txt) · [Python checker](scripts/check_spectrum.py) · [Standard bounds](https://doi.org/10.1007/s10474-025-01559-7)
+
+| $(h,k)$ | Full interval |
+| --- | --- |
+| $(4,8)$ | $[17,70]$ |
+| $(4,9)$ | $[21,126]$ |
+| $(4,10)$ | $[25,210]$ |
+| $(5,10)$ | $[26,252]$ |
+
+**Other groups.** The same triple spectrum holds in every nontrivial torsion-free abelian group. Every finite subset generates a free abelian subgroup of finite rank. A homomorphism from this subgroup to $\mathbb Z$ can be chosen injective on the subset and its triple sumset by avoiding finitely many linear equalities. In the other direction, the group contains an isomorphic copy of $\mathbb Z$, so every integer witness transfers. Torsion can change the spectrum. For $A=\mathbb Z/5\mathbb Z$, the triple sumset is the whole group and has size $5$, below the integer lower bound $7$. [Rajagopal, §5.4](https://arxiv.org/html/2510.23022v3#S5.SS4)
+
+**Limits of the induction.** The one-collision extension uses $n\ge5$. At $n=4$, the same choice of $t$ gives $t+a_0=\max S_2(A)$, so there is a pair-sum collision too. To imitate the proof for $h=4$, one would track the pair, triple, and four-fold cardinalities. When old and new triple sums are disjoint, the increment in the lifted triple coordinate is $d_2+d_3$, which can be $2$. The path invariant therefore fails for this lift. The path also leaves open which pairs $(|S_2(A)|,|S_3(A)|)$ are jointly realizable, the restricted analogue of Rajagopal’s §5.5 question. [Rajagopal, §5.5](https://arxiv.org/html/2510.23022v3#S5.SS5)
+
+**Witness diameter.** In the explicit path construction, the largest element across all $k$-element witnesses follows the Tribonacci recurrence. To see this, use coordinate bounds starting with $0,1,2,4,8$, then extend the sequence by summing the previous three terms. The interval witnesses satisfy these bounds, and every lift adds at most the sum of the previous three largest elements because $\min S_2(A)\ge1$. Repeated upper lifts of $\{0,1,2,4,8\}$ attain the bounds since the least pair sum stays $1$. The maximum is $3410$ at $k=15$ and grows on the order of $\rho^k$, where $\rho\approx1.8393$ is the positive root of $x^3=x^2+x+1$ greater than $1$. The preprint supplies a polynomial diameter bound above its threshold. Combining it with the finitely many smaller cases gives an all-$k$ bound at the cost of a very large constant. A direct polynomial construction with smaller constants across all $k$ would improve these witnesses. [Python checker](scripts/check_spectrum.py) · [Preprint, Theorem 1.1](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
+
 ## Prior work
 
 - Nathanson posed the restricted sumset spectrum problem in Problem 1 and determined the full spectrum for restricted pairs in Theorem 6. Taking complements of subsets also gives the restricted triple spectrum for $k=5$. [Paper](https://doi.org/10.1007/s10474-025-01559-7) · [Author’s PDF](https://theoryofnumbers.com/melnathanson/pdfs/nath2025-220.pdf)
 - Rajagopal used a path of pair and triple cardinalities and two one-element extensions for ordinary triple sumsets in §3, then asked about the restricted analogue in §5.3. This proof adapts that induction and uses the extrema of the restricted sums to produce exactly one collision. [§3](https://arxiv.org/html/2510.23022v3#S3) · [§5.3](https://arxiv.org/html/2510.23022v3#S5.SS3)
 - Theorem 1.1 of Knowledge Sense’s October 2026 preprint gives the full restricted $h$-fold interval for $k\ge(2h)^{80}$, which is $k\ge6^{80}$ for triples. It also gives a polynomial bound on the size of the elements in the witnessing sets. The result here covers all $k\ge 3$ for triples. [Preprint](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
-- Wang studied lower bounds for restricted sumsets at fixed diameter. The construction attaining the bound also uses an integer interval with one extra point and overlaps with part of the connecting segment above for restricted triples. [arXiv:2610.25073](https://arxiv.org/html/2610.25073)
+- Nathanson’s Problem 5 in *Problems in additive number theory, VI* asks for the ordinary and restricted product-set spectra in groups of exponent two. His 2026 survey discusses the range and diameter questions. Problem 5 in that survey asks for the threshold in Rajagopal’s ordinary sumset theorem. In *A problem on sumset sizes of sets of lattice points*, Problems 1–2 ask about witness diameter for both ordinary and restricted sums, and Problem 3 asks about the ordinary spectrum in higher-dimensional boxes. [Problems in additive number theory, VI](https://arxiv.org/abs/2411.02365) · [2026 survey](https://arxiv.org/abs/2603.15556) · [Lattice-point problems](https://arxiv.org/html/2607.20571)
+- Gowers and Rajagopal describe AI-assisted polynomial diameter bounds for pair sums, including restricted pairs, and discuss a polynomial diameter construction for ordinary higher-fold sums. [Gowers–Rajagopal blog post](https://gowers.wordpress.com/2026/05/08/a-recent-experience-with-chatgpt-5-5-pro/)
+- Wang studied lower bounds for restricted sumsets at fixed diameter. The construction attaining the bound also uses an integer interval with one extra point and overlaps with part of the connecting segment above for restricted triples. Manna, Mohan, and Pandey studied the structure of sets with near-minimal restricted sumsets. Schinina studied values in the ordinary sumset spectrum. [Wang](https://arxiv.org/abs/2610.25073) · [Manna–Mohan–Pandey](https://arxiv.org/abs/2505.07415) · [Schinina](https://arxiv.org/abs/2505.07679)
 
 As of November 28, 2026, searches of journals, arXiv, and public GitHub repositories by title, problem number, interval endpoints, and variant terminology found no earlier proof covering all $k\ge 3$. This assessment is limited to the public sources reviewed.
 
@@ -60,4 +81,8 @@ printf 'import MathFruit\n#print axioms MathFruit.RestrictedSums.spectrum_three\
 python3 scripts/check_spectrum.py
 ```
 
-The axiom report lists `propext`, `Classical.choice`, and `Quot.sound`. The Python script directly enumerates the pair and triple sums of the constructed witnesses and checks every target triple-sum cardinality for $3\le k\le24$.
+The axiom report lists `propext`, `Classical.choice`, and `Quot.sound`. The Python script checks every target triple-sum cardinality for $3\le k\le24$ and recomputes the four finite higher-fold spectra from their witnesses.
+
+## AI assistance
+
+AI tools assisted with finding the problem, developing the proof, formalizing it in Lean, checking the literature, and producing the verification materials and documentation.

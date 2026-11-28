@@ -39,12 +39,33 @@ P(B_u)=\bigl(\min(u+n-1,3n-3),\ u+2n-5\bigr).
 
 两个坐标各以零或一递增，端点分别是 \((2n-1,3n-5)\) 和 \(H(2n-3,3n-8)\)。接上扩张段后得到 \(n+1\) 元集的路径。它的第二坐标取遍所求区间。
 
+## 适用范围和局限
+
+**互补的受限和集。** 对任意 $k$ 元集合 $A$，取子集的补集得到 $S_{k-h}(A)=\sum_{a\in A}a-S_h(A)$，所以三元定理也给出 $h=k-3$ 时的谱，包括 $k=3$ 时的空和。一般情形中，$[h(k-h)+1,\binom{k}{h}]$ 是否为完整区间仍是开放问题。Knowledge Sense 的 2026 年 10 月预印本声称 $k\ge(2h)^{80}$ 时成立。[预印本，Theorem 1.1](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
+
+**有限的高阶情形。** 使用随机种子 `7` 的搜索为下表中的每个目标值生成了一个见证。检查器用动态规划独立重算全部 573 个见证的和集。结合通用界 $h(k-h)+1\le |S_h(A)|\le\binom{k}{h}$，这些见证确定了四组参数的完整谱。[见证表](scripts/small_restricted_sumset_witnesses.txt) · [Python 检查器](scripts/check_spectrum.py) · [通用上下界](https://doi.org/10.1007/s10474-025-01559-7)
+
+| $(h,k)$ | 完整区间 |
+| --- | --- |
+| $(4,8)$ | $[17,70]$ |
+| $(4,9)$ | $[21,126]$ |
+| $(4,10)$ | $[25,210]$ |
+| $(5,10)$ | $[26,252]$ |
+
+**其他群。** 同样的三元谱适用于每个非平凡的无挠阿贝尔群。有限子集生成有限秩的自由阿贝尔子群。避开有限多个线性等式后，可以选一个到 $\mathbb Z$ 的同态，使它在该子集及其三元和集上都单射。反过来，原群包含 $\mathbb Z$ 的同构副本，每个整数见证都可以转移过去。有挠元时，谱可能改变。例如 $A=\mathbb Z/5\mathbb Z$ 的受限三元和集是整个群，大小为 $5$，小于整数情形的下界 $7$。[Rajagopal，§5.4](https://arxiv.org/html/2510.23022v3#S5.SS4)
+
+**归纳的局限。** 恰有一次三元碰撞的扩张要求 $n\ge5$。当 $n=4$ 时，同样选取 $t$ 会使 $t+a_0=\max S_2(A)$，因而还会发生二元碰撞。仿照该证明处理 $h=4$ 时，需要跟踪二元、三元与四元和集的大小。若新旧三元和不相交，扩张后的三元坐标增量为 $d_2+d_3$，可能等于 $2$，因此归纳所用的路径不变量失效。这条路径也留下了二元和与三元和的联合取值问题，对应 Rajagopal §5.5 问题的受限版本。[Rajagopal，§5.5](https://arxiv.org/html/2510.23022v3#S5.SS5)
+
+**见证集的直径。** 在上述显式路径中，所有 $k$ 元见证中的最大元素满足 Tribonacci 递推。按升序给各坐标设上界，前五项取 $0,1,2,4,8$，以后每项取前三项之和。整数区间给出的见证满足这些界，而每次扩张中 $\min S_2(A)\ge1$，所以加入的元素至多为旧集合中最大的三个元素之和。从 $\{0,1,2,4,8\}$ 反复取上方扩张可以达到这些界，因为最小的二元和始终为 $1$。当 $k=15$ 时，最大元素为 $3410$，其增长量级为 $\rho^k$，其中 $\rho\approx1.8393$ 是方程 $x^3=x^2+x+1$ 大于 $1$ 的根。预印本给出了超过其门槛时的多项式直径界。把门槛以下的有限情形合并进去，可以得到适用于所有 $k$ 的界，但常数很大。对所有 $k$ 给出常数更小的直接多项式构造，可以改进这些见证。[Python 检查器](scripts/check_spectrum.py) · [预印本，Theorem 1.1](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
+
 ## 文献核对
 
 - Nathanson 的 Problem 1 提出受限和集的取值问题，Theorem 6 解决受限二元和集。取子集的补集也给出 \(k=5\) 的受限三元情形。[论文](https://doi.org/10.1007/s10474-025-01559-7) · [作者版 PDF](https://theoryofnumbers.com/melnathanson/pdfs/nath2025-220.pdf)
 - Rajagopal 在 §3 对普通三元和集使用二元与三元计数路径以及两种单元素扩张，在 §5.3 提出受限版本。本证明沿用其归纳结构，并利用受限和集极值确定何时只发生一次碰撞。[§3](https://arxiv.org/html/2510.23022v3#S3) · [§5.3](https://arxiv.org/html/2510.23022v3#S5.SS3)
 - Knowledge Sense 的 2026 年 10 月预印本 Theorem 1.1 给出 \(k\ge(2h)^{80}\) 时的受限 \(h\) 元和集完整区间，对 \(h=3\) 的门槛为 \(6^{80}\)。它还给出见证元素大小的多项式界。本文结论覆盖所有 \(k\ge 3\)。[预印本](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
-- Wang 研究固定直径下的受限和集下界，其取等构造也使用整数区间加一个点。对受限三元和集，构造与上面的起始段有重叠。[arXiv:2610.25073](https://arxiv.org/html/2610.25073)
+- Nathanson 在《Problems in additive number theory, VI》的 Problem 5 询问指数为 2 的群中的普通与受限积集谱。他的 2026 年综述讨论和集谱及见证直径，综述中的 Problem 5 询问 Rajagopal 的普通和集定理所需的门槛。在《A problem on sumset sizes of sets of lattice points》中，Problems 1–2 询问普通和受限和集的见证直径，Problem 3 询问高维盒中的普通和集谱。[Problems in additive number theory, VI](https://arxiv.org/abs/2411.02365) · [2026 年综述](https://arxiv.org/abs/2603.15556) · [格点问题](https://arxiv.org/html/2607.20571)
+- Gowers 和 Rajagopal 介绍了用 AI 辅助得到的二元和集多项式直径界，涵盖受限二元和集，并讨论了普通高阶和集的多项式直径构造。[Gowers–Rajagopal 博文](https://gowers.wordpress.com/2026/05/08/a-recent-experience-with-chatgpt-5-5-pro/)
+- Wang 研究固定直径下的受限和集下界，其取等构造也使用整数区间加一个点，与本文三元情形的部分起始段重叠。Manna、Mohan 和 Pandey 研究受限和集大小接近下界时的集合结构。Schinina 研究普通和集谱中的可取值。[Wang](https://arxiv.org/abs/2610.25073) · [Manna–Mohan–Pandey](https://arxiv.org/abs/2505.07415) · [Schinina](https://arxiv.org/abs/2505.07679)
 
 截至 2026 年 11 月 28 日，通过题名、问题编号、区间端点和术语变体检索了期刊、arXiv 与公开 GitHub 资料，未找到覆盖全部 \(k\ge 3\) 的既有证明。这个结论限于查阅到的公开资料。
 
@@ -60,4 +81,8 @@ printf 'import MathFruit\n#print axioms MathFruit.RestrictedSums.spectrum_three\
 python3 scripts/check_spectrum.py
 ```
 
-`#print axioms` 的结果是 `propext`、`Classical.choice` 和 `Quot.sound`。Python 脚本直接枚举每个见证的二元与三元和，核对 \(3\le k\le24\) 的所有目标值。
+`#print axioms` 的结果是 `propext`、`Classical.choice` 和 `Quot.sound`。Python 脚本核对 $3\le k\le24$ 的每个三元和目标值，并根据见证重算四组有限参数的高阶谱。
+
+## AI 辅助
+
+选题、证明推导、Lean 形式化、文献核对、验证材料和文档编写使用了 AI 辅助。
