@@ -15,9 +15,10 @@ Prove in Lean 4 that for every integer $k\ge 3$, the possible sizes of the restr
 - [x] Check every target cardinality for $3\le k\le24$ by direct enumeration of the witnesses’ sums.
 - [x] Document the proof, references, and reproduction commands, and commit the work to local Git.
 - [x] Document the scope and limitations in both READMEs, record AI assistance, and independently verify the witnesses for the four finite higher-fold spectra.
+- [x] Check Nathanson’s Problems 3 and 5 against arXiv v5 and the published paper, and document the transfer to groups of unbounded exponent.
 
 ## Open directions
 
-- [ ] Determine the restricted four-fold spectrum for all $k\ge4$, or lower the threshold in the known preprint result.
+- [ ] Determine the restricted four-fold spectrum for all $k\ge4$, or lower the threshold claimed in the Knowledge Sense preprint.
 - [ ] Give a direct polynomial diameter bound with smaller constants for the full triple spectrum.
 - [ ] Determine which restricted pair and triple cardinalities can occur together.
