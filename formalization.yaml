@@ -7,7 +7,7 @@ project:
     For every k ≥ 3, the possible numbers of distinct sums of three distinct
     elements of a k-element set of integers are exactly the integers from
     3k − 8 to binomial(k, 3). Lean proves this full spectrum over the integers.
-    The README explains, without formalization, how integer witnesses transfer
+    The accompanying paper explains, without formalization, how integer witnesses transfer
     to nontrivial ordered abelian groups and to groups of unbounded exponent,
     which answers the existence question in Nathanson's Problem 5 (Problems in
     additive number theory, VI) for h = 3. The proof adapts Rajagopal's path argument for ordinary triple sumsets: it
@@ -65,7 +65,7 @@ status:
     The Lean statement covers the full result over the integers: for k ≥ 3, a
     natural number m is the number of distinct restricted triple sums of some
     k-element subset of ℤ if and only if 3k − 8 ≤ m ≤ binomial(k, 3). The
-    README's further remarks are not formalized: the complementary case
+    accompanying paper also proves results that are not formalized: the complementary case
     h = k − 3, the transfer to other abelian groups, and the four finite
     higher-fold spectra, which a separate Python checker certifies.
   sorry_count: 0
