@@ -24,7 +24,7 @@ Secia Y. Ng, assisted by GPT 6.2 Astra through the Pi Coding Agent and by Claude
 
 ## Verification
 
-Palomar's mechanical verification of Release `1.0` used Lean 4.36.0. Comparator matched the Challenge and Solution statements, and Lean's kernel, NanoDa, and con-ron accepted the proof. [Release `1.0`](https://github.com/oluceps/restricted-triple-sumset-spectrum-over-z/releases/tag/1.0), [Palomar verification run](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46161390664)
+[Release 1.0](https://github.com/oluceps/restricted-triple-sumset-spectrum-over-z/releases/tag/1.0) passed Palomar's [automated verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/46161390664) with Lean 4.36.0. Comparator confirmed that `Solution.lean` proves exactly the statement in `Challenge.lean` using only the permitted axioms, and Lean's kernel, NanoDa and con-ron accepted the proof. The Lean files have not changed since Release 1.0.
 
 Run the following with the toolchain from `lean-toolchain`. The Comparator script fetches the Mathlib cache for the modules this project imports.
 
