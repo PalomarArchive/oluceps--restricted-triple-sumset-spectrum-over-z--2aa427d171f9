@@ -1,12 +1,10 @@
 # The restricted triple sumset spectrum
 
-[简体中文](README.zh.md)
-
 For a finite set of integers $A$, write $S_j(A)=\{\sum_{a\in B}a\mid B\subseteq A,\ |B|=j\}$ for the set of sums of $j$ distinct elements of $A$. For every $k\ge 3$,
 
 $$
 \{\,|S_3(A)|\mid A\subseteq\mathbb Z,\ |A|=k\,\}
-=\{3k-8,3k-7,\ldots,\tbinom{k}{3}\}.
+=\{\,m\in\mathbb Z\mid 3k-8\le m\le\tbinom{k}{3}\,\}.
 $$
 
 The triple theorem and its extension to other groups answer the existence part of Nathanson’s Problem 5 for $h=3$. The problem asks whether, in an ordered abelian group or a group of unbounded exponent, each integer $t$ with $h(k-h)+1\le t\le\binom{k}{h}$ occurs as $|S_h(A)|$ for a $k$-element set when $3\le h\le k$. It also asks whether the general decision problem is NP-complete. [Other groups](#other-groups) · [Nathanson, Problem 5, arXiv v5](https://arxiv.org/html/2411.02365v5#Thmproblem5) · [Published paper, author’s PDF](https://theoryofnumbers.com/melnathanson/pdfs/nath2025-220.pdf)
@@ -62,14 +60,14 @@ In a group of unbounded exponent, translate an integer witness into $[0,N]$ and 
 
 **Limits of the induction.** The one-collision extension uses $n\ge5$. At $n=4$, the same choice of $t$ gives $t+a_0=\max S_2(A)$, so there is a pair-sum collision too. To imitate the proof for $h=4$, one would track the pair, triple, and four-fold cardinalities. When old and new triple sums are disjoint, the increment in the lifted triple coordinate is $d_2+d_3$, which can be $2$. The path invariant therefore fails for this lift. The path also leaves open which pairs $(|S_2(A)|,|S_3(A)|)$ are jointly realizable, the restricted analogue of Rajagopal’s §5.5 question. [Rajagopal, §5.5](https://arxiv.org/html/2510.23022v3#S5.SS5)
 
-**Witness diameter.** In the explicit path construction, the largest element across all $k$-element witnesses follows the Tribonacci recurrence. To see this, use coordinate bounds starting with $0,1,2,4,8$, then extend the sequence by summing the previous three terms. The interval witnesses satisfy these bounds, and every lift adds at most the sum of the previous three largest elements because $\min S_2(A)\ge1$. Repeated upper lifts of $\{0,1,2,4,8\}$ attain the bounds since the least pair sum stays $1$. The maximum is $3410$ at $k=15$ and grows on the order of $\rho^k$, where $\rho\approx1.8393$ is the real root of $x^3=x^2+x+1$. Nathanson’s Problem 3 asks for $\widehat N(h,k)$, the least diameter sufficient to realize every attainable restricted $h$-fold sumset size over the integers. The Knowledge Sense preprint claims a polynomial diameter bound above its threshold. Combining that bound with the finitely many smaller cases would give an all-$k$ bound with a very large constant. A direct polynomial construction with smaller constants across all $k$ would improve these witnesses. [Python checker](scripts/check_spectrum.py) · [Nathanson, Problem 3](https://arxiv.org/html/2411.02365v5#Thmproblem3) · [Preprint, Theorem 1.1](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
+**Witness diameter.** In the explicit path construction, the largest element across all $k$-element witnesses follows the Tribonacci recurrence. To see this, use coordinate bounds starting with $0,1,2,4,8$, then extend the sequence by summing the previous three terms. The interval witnesses satisfy these bounds, and every lift adds at most the sum of the previous three largest elements because $\min S_2(A)\ge1$. Repeated upper lifts of $\{0,1,2,4,8\}$ attain the bounds since the least pair sum stays $1$. The maximum is $3410$ at $k=15$ and grows on the order of $\rho^k$, where $\rho\approx1.8393$ is the real root of $x^3=x^2+x+1$. Nathanson’s Problem 3 asks for an integer $\widehat N(h,k)$ such that every attainable restricted $h$-fold sumset size of a $k$-element set occurs for some $A\subseteq[0,\widehat N(h,k)]$, and for the least such integer. The Knowledge Sense preprint claims a polynomial diameter bound above its threshold. Combining that bound with the finitely many smaller cases would give an all-$k$ bound with a very large constant. A direct polynomial construction with smaller constants across all $k$ would improve these witnesses. [Python checker](scripts/check_spectrum.py) · [Nathanson, Problem 3](https://arxiv.org/html/2411.02365v5#Thmproblem3) · [Preprint, Theorem 1.1](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
 
 ## Prior work
 
 - Nathanson posed the restricted sumset spectrum problem in Problem 1 and determined the full spectrum for restricted pairs in Theorem 6. Taking complements of subsets also gives the restricted triple spectrum for $k=5$. [Paper](https://doi.org/10.1007/s10474-025-01559-7) · [Author’s PDF](https://theoryofnumbers.com/melnathanson/pdfs/nath2025-220.pdf)
 - Rajagopal used a path of pair and triple cardinalities and two one-element extensions for ordinary triple sumsets in §3, then asked about the restricted analogue in §5.3. This proof adapts that induction and uses the extrema of the restricted sums to produce exactly one collision. [§3](https://arxiv.org/html/2510.23022v3#S3) · [§5.3](https://arxiv.org/html/2510.23022v3#S5.SS3)
 - Theorem 1.1 of Knowledge Sense’s October 2026 preprint claims the full restricted $h$-fold interval and a polynomial diameter bound for fixed $h$ when $k\ge(2h)^{80}$. For triples this threshold is $6^{80}$. The draft is AI-assisted and has not been peer reviewed. [Preprint](https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf)
-- Nathanson’s 2026 survey discusses the range and diameter questions. Problem 5 in that survey asks for the threshold in Rajagopal’s ordinary sumset theorem. Problems 1–2 of *A problem on sumset sizes of sets of lattice points* revisit witness diameter for ordinary and restricted sums, and Problem 3 asks about the ordinary spectrum in higher-dimensional boxes. [2026 survey](https://arxiv.org/abs/2603.15556) · [Lattice-point problems](https://arxiv.org/html/2607.20571)
+- Nathanson’s 2026 survey discusses the range and diameter questions. Problem 5 in that survey asks for the threshold in Rajagopal’s ordinary sumset theorem. Problems 1–2 of *A problem on sumset sizes of sets of lattice points* revisit witness diameter for ordinary and restricted sums, Its Problem 3 asks whether $N_n(h,k)\le N(h,k)^{1/n}$. Here $N(h,k)$ is the least $N$ such that $k$-element subsets of $[0,N]$ realize every ordinary $h$-fold sumset size, and $N_n(h,k)$ is the least $N$ that does the same for subsets of the box $[0,N]^n$ in $\mathbb Z^n$. [2026 survey](https://arxiv.org/abs/2603.15556) · [Lattice-point problems](https://arxiv.org/html/2607.20571)
 - Gowers and Rajagopal describe AI-assisted polynomial diameter bounds for pair sums, including restricted pairs, and discuss a polynomial diameter construction for ordinary higher-fold sums. [Gowers–Rajagopal blog post](https://gowers.wordpress.com/2026/05/08/a-recent-experience-with-chatgpt-5-5-pro/)
 - Wang studied lower bounds for restricted sumsets at fixed diameter. The construction attaining the bound also uses an integer interval with one extra point and overlaps with part of the connecting segment above for restricted triples. Manna, Mohan, and Pandey studied the structure of sets with near-minimal restricted sumsets. Schinina studied values in the ordinary sumset spectrum. [Wang](https://arxiv.org/abs/2610.25073) · [Manna–Mohan–Pandey](https://arxiv.org/abs/2505.07415) · [Schinina](https://arxiv.org/abs/2505.07679)
 
@@ -77,12 +75,16 @@ As of November 28, 2026, searches of journals, arXiv, and public GitHub reposito
 
 ## Reproduction
 
-The project pins Lean and Mathlib to `v4.30.0`. Building requires downloading the dependencies. Mathlib’s cache can shorten the build.
+The project pins Lean and Mathlib to `v4.36.0`. On NixOS, run `nix shell nixpkgs#elan` from the project root so Elan selects Lean and Lake from `lean-toolchain`. Building requires downloading the dependencies. Mathlib’s cache can shorten the build.
 
 ```bash
 lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Sort Mathlib.Data.Int.Interval Mathlib.Logic.Relation
 lake build
-lake env leanchecker MathFruit.RestrictedSums
+(
+  for module in Basic Bounds Interval Lift Spectrum; do
+    lake env leanchecker "MathFruit.RestrictedSums.$module" || exit $?
+  done
+)
 printf 'import MathFruit\n#print axioms MathFruit.RestrictedSums.spectrum_three\n' | lake env lean --stdin
 python3 scripts/check_spectrum.py
 ```

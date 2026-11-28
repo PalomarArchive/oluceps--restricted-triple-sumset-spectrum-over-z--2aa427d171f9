@@ -94,8 +94,11 @@ private theorem card_sums_insert_add_card_inter {A : Finset ℤ} {t : ℤ}
   rw [sums_insert ht, Finset.card_union_add_card_inter,
     Finset.card_image_of_injective _ (fun x y h => add_left_cancel h)]
 
-/-- Adjoining either of two consecutive integers gains `A.card` pair sums.
-The smaller integer gives one triple-sum collision, and the larger gives zero. -/
+/-- If `A` has at least five elements, there are sets `B` and `C` with `A.card + 1` elements,
+each with `(sums 2 A).card + A.card` pair sums, such that `C` has
+`(sums 2 A).card + (sums 3 A).card` triple sums and `B` has one fewer.
+The proof adjoins `t` and `t + 1` to `A`, where `t` is the largest triple sum of `A`
+minus its smallest pair sum. -/
 theorem lift_witnesses (A : Finset ℤ) (hA : 5 ≤ A.card) :
     ∃ B C : Finset ℤ, B.card = A.card + 1 ∧ C.card = A.card + 1 ∧
       (sums 2 B).card = (sums 2 A).card + A.card ∧

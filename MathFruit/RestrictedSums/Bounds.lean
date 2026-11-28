@@ -50,7 +50,9 @@ private theorem sums_three_insert_max (A : Finset ℤ) {t : ℤ} (hA : 3 ≤ A.c
         omega
   simpa [Finset.card_union_of_disjoint hdisjoint, hcardT] using Finset.card_le_card hsub
 
-/-- Each new maximum gives three new sums by replacing the members of a maximizing triple. -/
+/-- A set of at least three integers has at least `3 * A.card - 8` restricted triple sums.
+The proof inserts the elements in increasing order; each new maximum gives three new sums
+by replacing the members of a maximizing triple. -/
 theorem sums_three_lower_bound (A : Finset ℤ) (hA : 3 ≤ A.card) :
     3 * A.card - 8 ≤ (sums 3 A).card := by
   induction A using Finset.induction_on_max with
