@@ -1,5 +1,14 @@
-import MathFruit.RestrictedSums.Basic
-import Mathlib.Data.Int.Interval
+/-
+Copyright (c) 2026 Secia Y. Ng. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Secia Y. Ng
+-/
+module
+
+public import MathFruit.RestrictedSums.Basic
+public import Mathlib.Data.Int.Interval
+
+public section
 
 namespace MathFruit.RestrictedSums
 
@@ -71,7 +80,8 @@ private theorem card_icc_union_icc {a b c d : ℤ} (hac : a ≤ c) :
         omega
       · rw [max_eq_left h, min_eq_left (by omega)]
 
-/-- An initial interval of `n` integers realizes both restricted sum cardinalities. -/
+/-- For `n ≥ 3`, some `n`-element set of integers has `2 * n - 3` pair sums and `3 * n - 8`
+triple sums. The witness is `{0, …, n - 1}`. -/
 theorem interval_witness (n : ℕ) (hn : 3 ≤ n) :
     ∃ A : Finset ℤ, A.card = n ∧ (sums 2 A).card = 2 * n - 3 ∧
       (sums 3 A).card = 3 * n - 8 := by
@@ -81,7 +91,9 @@ theorem interval_witness (n : ℕ) (hn : 3 ≤ n) :
   · rw [sums_three_ico n hn, Int.card_Icc]
     omega
 
-/-- Adjoining any `u ≥ n` to the initial interval gives the indicated sumset sizes. -/
+/-- For `3 ≤ n ≤ u`, some `(n + 1)`-element set of integers has
+`(2 * n - 3) + min n (u + 2 - n)` pair sums and `(3 * n - 8) + min (2 * n - 3) (u + 3 - n)`
+triple sums. The witness is `{0, …, n - 1} ∪ {u}`. -/
 theorem interval_extension_witness (n u : ℕ) (hn : 3 ≤ n) (hnu : n ≤ u) :
     ∃ A : Finset ℤ, A.card = n + 1 ∧ (sums 2 A).card = (2 * n - 3) + min n (u + 2 - n) ∧
       (sums 3 A).card = (3 * n - 8) + min (2 * n - 3) (u + 3 - n) := by

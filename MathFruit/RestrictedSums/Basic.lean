@@ -1,6 +1,21 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Int.Basic
+/-
+Copyright (c) 2026 Secia Y. Ng. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Secia Y. Ng
+-/
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Int.Basic
+
+/-!
+# Restricted sumsets
+
+`sums j A` is the set of sums of `j` distinct elements of a finite set of integers.
+-/
+
+@[expose] public section
 
 open scoped BigOperators
 

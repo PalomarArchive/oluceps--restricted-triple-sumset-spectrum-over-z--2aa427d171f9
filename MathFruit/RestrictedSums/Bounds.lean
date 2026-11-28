@@ -1,5 +1,14 @@
-import MathFruit.RestrictedSums.Basic
-import Mathlib.Data.Finset.Max
+/-
+Copyright (c) 2026 Secia Y. Ng. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Secia Y. Ng
+-/
+module
+
+public import MathFruit.RestrictedSums.Basic
+public import Mathlib.Data.Finset.Max
+
+public section
 
 namespace MathFruit.RestrictedSums
 

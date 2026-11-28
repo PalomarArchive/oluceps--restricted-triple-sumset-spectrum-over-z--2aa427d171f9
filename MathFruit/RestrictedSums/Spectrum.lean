@@ -1,7 +1,16 @@
-import MathFruit.RestrictedSums.Bounds
-import MathFruit.RestrictedSums.Interval
-import MathFruit.RestrictedSums.Lift
-import Mathlib.Logic.Relation
+/-
+Copyright (c) 2026 Secia Y. Ng. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Secia Y. Ng
+-/
+module
+
+public import MathFruit.RestrictedSums.Bounds
+public import MathFruit.RestrictedSums.Interval
+public import MathFruit.RestrictedSums.Lift
+public import Mathlib.Logic.Relation
+
+public section
 
 namespace MathFruit.RestrictedSums
 
@@ -125,7 +134,7 @@ private theorem path_visits {n m : ℕ} {p q : Counts} (hp : Realizes n p)
 
 /-- For `k ≥ 3`, the possible sizes of the restricted triple sumset of a
 `k`-element integer set are exactly `3 * k - 8` through `k.choose 3`. -/
-theorem spectrum_three (k m : ℕ) (hk : 3 ≤ k) :
+theorem exists_card_sums_three_eq_iff (k m : ℕ) (hk : 3 ≤ k) :
     (∃ A : Finset ℤ, A.card = k ∧ (sums 3 A).card = m) ↔
       3 * k - 8 ≤ m ∧ m ≤ k.choose 3 := by
   constructor

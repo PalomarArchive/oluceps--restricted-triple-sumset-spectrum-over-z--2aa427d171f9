@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The restricted triple sumset spectrum"
+  description: >-
+    For every k ≥ 3, the possible numbers of distinct sums of three distinct
+    elements of a k-element set of integers are exactly the integers from
+    3k − 8 to binomial(k, 3). This answers the existence question in
+    Nathanson's Problem 5 (Problems in additive number theory, VI) for h = 3.
+    The proof adapts Rajagopal's path argument for ordinary triple sumsets: it
+    tracks the sizes of the pair and triple sumsets and extends sets by one
+    element with exactly one or no new triple-sum collision.
+  authors:
+    - "Secia Y. Ng"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Secia Y. Ng"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B75"]
+
+sources:
+  - title: "Every integer from 3k − 8 to binomial(k, 3) is the size of the restricted triple sumset of some k-element set of integers"
+    type: original-proof
+    relationship: other
+  - title: "Problems in additive number theory, VI: Sizes of sumsets of finite sets"
+    authors:
+      - "Melvyn B. Nathanson"
+    id: "arXiv:2411.02365v5"
+    type: article
+    location: "Acta Mathematica Hungarica 176 (2025), 498–521, https://doi.org/10.1007/s10474-025-01559-7"
+    relationship: background
+    note: "Poses the problem (Problems 1 and 5) and proves the bounds h(k − h) + 1 ≤ |S_h(A)| ≤ binomial(k, h) and the restricted pair case (Theorem 6)."
+    author_endorsement: not-contacted
+  - title: "Possible sizes of sumsets"
+    authors:
+      - "Isaac Rajagopal"
+    id: "arXiv:2510.23022v3"
+    type: article
+    location: "Discrete Analysis 2026:2, https://doi.org/10.19086/da.165102"
+    relationship: background
+    note: "Section 3 proves the ordinary triple case with the path argument adapted here, and Section 5.3 asks for the restricted analogue."
+    author_endorsement: not-contacted
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The Lean statement covers the full result over the integers: for k ≥ 3, a
+    natural number m is the number of distinct restricted triple sums of some
+    k-element subset of ℤ if and only if 3k − 8 ≤ m ≤ binomial(k, 3). The
+    README's further remarks are not formalized: the complementary case
+    h = k − 3, the transfer to other abelian groups, and the four finite
+    higher-fold spectra, which a separate Python checker certifies.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT 6.2 Astra"]
+      framework: "Pi Coding Agent"
+      tool_setup: "Coding agent used for parts of the problem selection, proof development, Lean 4 formalization with Mathlib, literature search and documentation."
+      cost:
+        wall_time: "part of about 5 hours in total; not tracked separately"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "High-level instructions from the author."
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Coding agent used for parts of the problem selection, proof development, Lean 4 formalization with Mathlib, literature search, statement audit, Palomar port and documentation."
+      cost:
+        wall_time: "part of about 5 hours in total; not tracked separately"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "High-level instructions from the author."
+  spend_usd: "not tracked"
+  notes: "About 5 hours of wall time in total. The author directed the agents through high-level instructions. The Lean kernel, leanchecker, lake comparator and an independent AI audit of the statement provide the checks."
+fidelity:
+  divergences: "None known. The README states the result as an equality of sets of integers. The Lean statement quantifies over natural numbers m, which is equivalent because set sizes are natural numbers."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: "An independent AI agent audited the Lean statement against the README and the cited sources and found no mismatch. No human mathematician has reviewed the proof."
+
+alignment:
+  namespace: "MathFruit.RestrictedSums"
+  statements:
+    - source: "Main theorem in README.md"
+      lean: "MathFruit.RestrictedSums.spectrum_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Solution.lean proves the identical statement by applying MathFruit.RestrictedSums.exists_card_sums_three_eq_iff from MathFruit/RestrictedSums/Spectrum.lean."
+
+acknowledgements: "Mathlib and the Lean toolchain (leanchecker, lake comparator, NanoDa and con-ron). M. B. Nathanson posed the problem, and I. Rajagopal asked for the restricted analogue of the ordinary triple case."
