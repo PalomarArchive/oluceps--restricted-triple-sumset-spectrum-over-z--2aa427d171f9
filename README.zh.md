@@ -9,7 +9,7 @@ $$
 =\{3k-8,3k-7,\ldots,\tbinom{k}{3}\}.
 $$
 
-本定理回答了 Nathanson 的 Problem 5 在 $h=3$ 时的存在性问题。原问题问，在有序阿贝尔群或无界指数群中，若 $3\le h\le k$，则区间 $[h(k-h)+1,\binom{k}{h}]$ 内的每个整数 $t$ 是否都能由某个 $k$ 元集合 $A$ 实现为 $|S_h(A)|$。它还问一般判定问题是否为 NP 完全。[Nathanson，Problem 5，arXiv v5](https://arxiv.org/html/2411.02365v5#Thmproblem5) · [正式发表版，作者提供的 PDF](https://theoryofnumbers.com/melnathanson/pdfs/nath2025-220.pdf)
+三元定理及其在其他群上的推广回答了 Nathanson 的 Problem 5 在 $h=3$ 时的存在性问题。原问题问，在有序阿贝尔群或无界指数群中，若 $3\le h\le k$，则区间 $[h(k-h)+1,\binom{k}{h}]$ 内的每个整数 $t$ 是否都能由某个 $k$ 元集合 $A$ 实现为 $|S_h(A)|$。它还问一般判定问题是否为 NP 完全。[其他群](#other-groups) · [Nathanson，Problem 5，arXiv v5](https://arxiv.org/html/2411.02365v5#Thmproblem5) · [正式发表版，作者提供的 PDF](https://theoryofnumbers.com/melnathanson/pdfs/nath2025-220.pdf)
 
 Lean 中的主定理是 `MathFruit.RestrictedSums.spectrum_three`，见 [Spectrum.lean](MathFruit/RestrictedSums/Spectrum.lean)。和集由 `Finset.powersetCard` 枚举子集，然后取求和函数的像，因此同一个和只计一次。
 
@@ -54,9 +54,11 @@ $$
 | $(4,10)$ | $[25,210]$ |
 | $(5,10)$ | $[26,252]$ |
 
+<a name="other-groups"></a>
+
 **其他群。** 同样的三元谱适用于每个非平凡的无挠阿贝尔群。有限子集生成有限秩的自由阿贝尔子群。避开有限多个线性等式后，可以选一个到 $\mathbb Z$ 的同态，使它在该子集及其三元和集上都单射。反过来，原群包含 $\mathbb Z$ 的同构副本，每个整数见证都可以转移过去。[Rajagopal，§5.4](https://arxiv.org/html/2510.23022v3#S5.SS4)
 
-对无界指数群，先把整数见证平移到 $[0,N]$，再取阶大于 $3N$ 的元素 $g$。映射 $a\mapsto ag$ 在 $[0,3N]$ 上单射，所以它在 $g$ 生成的循环子群中保留集合大小及受限三元和集大小。这样，两类群都可以实现 Problem 5 在 $h=3$ 时要求的每个值。取子集的补集还给出问题范围内的 $h=k-3$ 情形，此时 $k\ge6$。有挠元时，谱可能包含整数区间外的值。例如，$(\mathbb Z/5\mathbb Z)\oplus\mathbb Z$ 中的五元素子群 $A=(\mathbb Z/5\mathbb Z)\oplus\{0\}$ 的三元和集大小为 $5$，小于整数情形的下界 $7$。[Nathanson，Theorem 3](https://arxiv.org/html/2411.02365v5#Thmtheorem3)
+对无界指数群，先把整数见证平移到 $[0,N]$，再取阶大于 $3N$ 的元素 $g$。映射 $a\mapsto ag$ 在 $[0,3N]$ 上单射，所以它在 $g$ 生成的循环子群中保留集合大小及受限三元和集大小。因此，每个非平凡有序阿贝尔群和每个无界指数群都可以实现 Problem 5 在 $h=3$ 时要求的每个值。取子集的补集还给出问题范围内的 $h=k-3$ 情形，此时 $k\ge6$。有挠元时，谱可能包含整数区间外的值。例如，$(\mathbb Z/5\mathbb Z)\oplus\mathbb Z$ 中的五元素子群 $A=(\mathbb Z/5\mathbb Z)\oplus\{0\}$ 的三元和集大小为 $5$，小于整数情形的下界 $7$。[Nathanson，Theorem 3](https://arxiv.org/html/2411.02365v5#Thmtheorem3)
 
 **归纳的局限。** 恰有一次三元碰撞的扩张要求 $n\ge5$。当 $n=4$ 时，同样选取 $t$ 会使 $t+a_0=\max S_2(A)$，因而还会发生二元碰撞。仿照该证明处理 $h=4$ 时，需要跟踪二元、三元与四元和集的大小。若新旧三元和不相交，扩张后的三元坐标增量为 $d_2+d_3$，可能等于 $2$，因此归纳所用的路径不变量失效。这条路径也留下了二元和与三元和的联合取值问题，对应 Rajagopal §5.5 问题的受限版本。[Rajagopal，§5.5](https://arxiv.org/html/2510.23022v3#S5.SS5)
 
