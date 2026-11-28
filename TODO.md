@@ -1,16 +1,16 @@
-# 受限三元和集取值范围
+# Restricted triple sumset spectrum
 
-对每个整数 `k ≥ 3`，证明 `k` 元整数集的受限三元和集大小恰好取遍 `[3k−8, C(k,3)]` 中的整数，并用 Lean 4 验证。
+Prove in Lean 4 that for every integer $k\ge 3$, the possible sizes of the restricted triple sumset of a $k$-element integer set are exactly the integers in $[3k-8,\binom{k}{3}]$.
 
-## 进度
+## Progress
 
-- [x] 搜索公开候选问题，选定受限三元和集的取值范围。
-- [x] 找到覆盖全部 `k ≥ 3` 的纸笔证明思路，并核对归纳的两个扩张选择与区间端点。
-- [x] 核对主要文献及其适用范围，复查归纳对重复计数对的处理。
-- [x] 编译受限和集定义以及插入新元素的分解引理。
-- [x] 形式化一般集合的扩张，分别得到恰有一次碰撞和没有碰撞的构造。
-- [x] 形式化整数区间及其逐步扩张的和集计数。
-- [x] 形式化基例、归纳路径、上下界及最终充要条件。
-- [x] 通过 `lake build` 和 `leanchecker`，确认主定理只依赖 `propext`、`Classical.choice`、`Quot.sound`。
-- [x] 直接枚举 `3 ≤ k ≤ 24` 的见证，核对每个目标值。
-- [x] 写入证明、文献和复现命令，并提交到本地 Git。
+- [x] Search public sources for candidate problems and select the restricted triple sumset spectrum.
+- [x] Find a paper proof for all $k\ge 3$ and check the two inductive extensions and the interval endpoints.
+- [x] Check the main references and the scope of their results. Review how the induction handles repeated pairs of cardinalities.
+- [x] Compile the restricted sumset definition and the lemma that splits the sumset after an insertion.
+- [x] Formalize the two extensions for an arbitrary set, giving one triple-sum collision and zero collisions, respectively.
+- [x] Formalize the counts for consecutive integer intervals and their one-element extensions.
+- [x] Formalize the base cases, inductive path, bounds, and final equivalence.
+- [x] Pass `lake build` and `leanchecker`. Confirm that the main theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`.
+- [x] Check every target cardinality for $3\le k\le24$ by direct enumeration of the witnesses’ sums.
+- [x] Document the proof, references, and reproduction commands, and commit the work to local Git.
