@@ -1,0 +1,1 @@
+import MathFruit.RestrictedSums.Spectrum
